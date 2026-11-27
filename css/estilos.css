@@ -17,7 +17,7 @@ h1 {
 
 
 .caja-pixel {
-    background: #f3efe3;
+    background: var(--blanco-colonial);
     padding: 1rem 2rem;
     margin: 8px;
     border: none;
@@ -45,7 +45,28 @@ h1 {
     gap: 0.5rem;
 }
 
+#menu {
+    margin-top: 25px;
+    margin-bottom: 40px;
+    display: grid;
+    gap: 2rem;   
+    padding: 0 12px;
+    justify-content: center;
+}
+
 .menu-item {
     text-decoration: none;
     font-family: 'Press Start 2P', cursive;
+    text-align: center;
+    background-color: var(--blanco-colonial);
+    padding-right: 1.2rem;
+    padding-left: 1.2rem;
+    padding-top: 0.7em;
+    padding-bottom: 0.7rem;
+    box-shadow:
+    0 -4px 0 0 #007a7a,   /* arriba */
+    0 4px 0 0 #007a7a,    /* abajo */
+    -4px 0 0 0 #007a7a,   /* izquierda */
+    4px 0 0 0 #007a7a,    /* derecha */
+    8px 8px 0 0 #003f3f;  /* sombra profunda */
 }
