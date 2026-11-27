@@ -1,0 +1,51 @@
+:root{
+    --azul-pacifico: #006D77;
+    --turquesa-tropical: #00A896;
+    --arena-dorada: #E9A23B;
+    --atardecer-volcanico: #D96C3B;
+    --verde-cafetal: #386641;
+    --blanco-colonial: #F5F0E6;
+}
+h1 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 2rem;
+    color: var(--azul-pacifico);
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+
+.caja-pixel {
+    background: #f3efe3;
+    padding: 1rem 2rem;
+    margin: 8px;
+    border: none;
+    box-shadow:
+    0 -4px 0 0 #007a7a,   /* arriba */
+    0 4px 0 0 #007a7a,    /* abajo */
+    -4px 0 0 0 #007a7a,   /* izquierda */
+    4px 0 0 0 #007a7a,    /* derecha */
+    8px 8px 0 0 #003f3f;  /* sombra profunda */
+}
+
+
+.marca-nombre {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.5rem;
+    color: var(--azul-pacifico);
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.marca {
+    text-decoration: none;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.menu-item {
+    text-decoration: none;
+    font-family: 'Press Start 2P', cursive;
+}
