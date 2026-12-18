@@ -30,33 +30,28 @@
 
     <main class="pagina">
         <h1>~ Un puente, tres humores ~</h1>
-        <section class="intro">
-            <p>Este es un viaje ya medido: sale el viernes en la noche de San Salvador y vuelve el lunes con sal en la mochila y café en el termo. Usa los favoritos guardados y deja aire por si la marea o la neblina cambian el plan.</p>
-        </section>
+        <section class="intro"><p>Los destinos favoritos vienen seleccionados. Elegí cuántos días, el humor y mirá el presupuesto estimado.</p></section>
 
         <section class="zona dos-columnas">
-            <form class="panel" action="#itinerario">
+            <form id="form-plan" class="panel">
                 <h2>La ficha del viaje</h2>
                 <label for="nombre">Nombre de la ruta</label>
-                <input id="nombre" name="nombre" type="text" value="Sal, laguna y mural">
+                <input id="nombre" name="nombre" type="text" value="Sal, laguna y mural" required>
 
                 <label for="dias">Días</label>
                 <select id="dias" name="dias">
-                    <option>Escapada de 1 día</option>
-                    <option selected>Puente de 3 días</option>
-                    <option>Semana lenta de 5 días</option>
+                    <option value="1">Escapada de 1 día</option>
+                    <option value="3" selected>Puente de 3 días</option>
+                    <option value="5">Semana lenta de 5 días</option>
                 </select>
 
                 <label for="animo">Humor principal</label>
                 <select id="animo" name="animo">
-                    <option>Ola</option>
-                    <option>Altura</option>
-                    <option>Pueblo</option>
-                    <option selected>Mezcla: mar, lago y café</option>
+                    <option value="Todos">Mezcla de humores</option>
+                    <option value="Ola">Ola</option><option value="Altura">Altura</option><option value="Pueblo">Pueblo</option><option value="Memoria">Memoria</option>
                 </select>
 
-                <label for="presupuesto">Presupuesto por persona</label>
-                <input id="presupuesto" name="presupuesto" type="text" value="$190 USD, sin contar el sueldo que dejás en casa">
+                <fieldset class="seleccion-destinos"><legend>Destinos del viaje</legend><div id="destinos-seleccionados"></div></fieldset>
 
                 <label for="notas">Notas de viaje</label>
                 <textarea id="notas" name="notas">Llevar bloqueador, una mudada que seque rápido y efectivo para la feria. Si llueve en Ataco, el plan se queda en el café.</textarea>
@@ -65,39 +60,15 @@
             </form>
 
             <article class="panel">
-                <h2>Presupuesto redondo</h2>
-                <ul class="datos">
-                    <li><strong>Dormir</strong> $80 · hostel en El Tunco y posada sencilla en Ataco</li>
-                    <li><strong>Comer</strong> $55 · ceviche, desayunos y una comida de feria sin culpa</li>
-                    <li><strong>Moverse</strong> $35 · bus y un par de rides cortos entre lagos y pueblos</li>
-                    <li><strong>Hacer</strong> $20 · clase de surf compartida y entrada al mirador</li>
-                </ul>
-                <p>Total de referencia: <strong>$190</strong> por persona. El mar no cobra entrada.</p>
+                <h2>Presupuesto estimado</h2>
+                <p>El cálculo usa el costo diario de cada destino, multiplicado por los días del viaje.</p>
+                <p class="total-presupuesto" id="presupuesto-total">—</p><p id="detalle-presupuesto">Generá tu itinerario para ver el total.</p>
             </article>
         </section>
 
-        <section id="itinerario" class="zona ancla">
-            <h2>Día por día</h2>
-            <div class="rejilla rejilla-3">
-                <article class="tarjeta">
-                    <p class="etiquetas"><span class="etiqueta etiqueta-fuego">Viernes a sábado</span></p>
-                    <h3>El Tunco</h3>
-                    <p>Salida al cerrar la oficina. Cena frente al mar. El sábado, tabla a las 7:00, siesta y caminata hasta la bocana si las piernas piden más.</p>
-                    <a class="boton" href="lugar.html">Ficha de El Tunco</a>
-                </article>
-                <article class="tarjeta">
-                    <p class="etiquetas"><span class="etiqueta etiqueta-verde">Domingo</span></p>
-                    <h3>Coatepeque</h3>
-                    <p>Madrugar vale la pena: el lago está quieto y el azul se ve entero. Almuerzo con vista y bajada hacia el occidente antes de que anochezca.</p>
-                    <a class="boton" href="destinos.html#coatepeque">Ver destino</a>
-                </article>
-                <article class="tarjeta">
-                    <p class="etiquetas"><span class="etiqueta etiqueta-oro">Lunes</span></p>
-                    <h3>Ataco</h3>
-                    <p>Desayuno largo, un mural, una taza. Regreso a San Salvador por la tarde, con la ruta de las Flores todavía en el retrovisor.</p>
-                    <a class="boton" href="destinos.html#ataco">Ver destino</a>
-                </article>
-            </div>
+        <section id="resultado-plan" class="zona ancla" hidden>
+            <h2>Día por día</h2><div id="itinerario-generado" class="rejilla rejilla-3"></div>
+            <p><a id="compartir-plan" class="boton" href="https://wa.me/" target="_blank" rel="noopener">Enviar plan por WhatsApp</a></p>
         </section>
 
         <section class="zona">
@@ -116,5 +87,6 @@
         TourMood · El viaje ya tiene nombre<br>
         <a href="favoritos.html">Tus favoritos</a> · <a href="destinos.html">Cambiar un destino</a>
     </footer>
+    <script src="js/destinos.js"></script><script src="js/app.js"></script>
 </body>
 </html>

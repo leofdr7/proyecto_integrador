@@ -261,6 +261,33 @@ a.texto {
     margin: 0.2rem 0 0.6rem;
 }
 
+.tarjeta[data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 420ms ease, transform 420ms ease; }
+.tarjeta[data-reveal].visible { opacity: 1; transform: translateY(0); }
+.destino-imagen {
+    display: block;
+    width: 100%;
+    min-height: 145px;
+    height: 145px;
+    object-fit: cover;
+}
+.detalle-imagen { min-height: 260px; height: 260px; box-shadow: var(--sombra-pixel); }
+.costo { font-weight: 800; color: var(--verde-cafetal); }
+.acciones-card { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding: 0.4rem; }
+.acciones-card .boton { margin-top: 0; }
+.favorito-btn { border: 2px solid var(--atardecer-volcanico); background: var(--blanco-colonial); color: var(--atardecer-volcanico); padding: 0.45rem 0.7rem; font-size: 1.25rem; line-height: 1; cursor: pointer; }
+.favorito-btn.guardado { color: #b52e33; }
+.favorito-btn:hover, .filtro-btn:hover { transform: translateY(-2px); }
+.filtros { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1rem; }
+.filtro-btn { border: 0; padding: 0.65rem 0.8rem; font-family: 'Press Start 2P', cursive; font-size: 0.55rem; background: var(--blanco-colonial); color: var(--azul-pacifico); box-shadow: var(--sombra-pixel); cursor: pointer; }
+.filtro-btn.activo { background: var(--azul-pacifico); color: var(--blanco-colonial); }
+.vacio { grid-column: 1 / -1; background: var(--blanco-colonial); padding: 1.2rem; }
+.seleccion-destinos { border: 2px dashed rgba(0, 109, 119, .5); padding: 0.8rem; }
+.seleccion-destinos legend { font-weight: 800; }
+.destino-opcion { display: flex; align-items: center; gap: 0.55rem; margin: 0.35rem 0; }
+.destino-opcion input { width: auto; }
+.total-presupuesto { font-family: 'Press Start 2P', cursive; font-size: 1.2rem; color: var(--verde-cafetal); }
+.menu-toggle { display: none; }
+
 .etiquetas {
     display: flex;
     flex-wrap: wrap;
@@ -373,6 +400,7 @@ button.boton {
     font-size: 0.62rem;
     line-height: 1.6;
     color: var(--blanco-colonial);
+    white-space: pre-line;
 }
 
 .poster-pueblo {
@@ -526,7 +554,17 @@ textarea { min-height: 90px; resize: vertical; }
         gap: 1rem;
     }
 
+    .menu-toggle { display: block; margin: 0 auto 1rem; border: 0; padding: 0.75rem 1rem; background: var(--azul-pacifico); color: white; font-family: 'Press Start 2P', cursive; font-size: 0.65rem; box-shadow: var(--sombra-pixel); }
+    #menu nav:not(.menu-abierto) ul { display: none; }
+    #menu nav.menu-abierto ul { display: flex; flex-direction: column; align-items: stretch; gap: 0.8rem; }
+    #menu nav.menu-abierto .menu-item { display: block; }
+
     .menu-item {
         font-size: 0.6rem;
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    .tarjeta[data-reveal] { opacity: 1; transform: none; }
 }
