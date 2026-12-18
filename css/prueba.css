@@ -1,0 +1,80 @@
+
+
+.caja-pixel {
+    background: var(--blanco-colonial);
+    padding: 1rem 2rem;
+    margin: 8px;
+    border: none;
+    box-shadow:
+    0 -4px 0 0 #007a7a,   /* arriba */
+    0 4px 0 0 #007a7a,    /* abajo */
+    -4px 0 0 0 #007a7a,   /* izquierda */
+    4px 0 0 0 #007a7a,    /* derecha */
+    8px 8px 0 0 #003f3f;  /* sombra profunda */
+}
+
+#header {
+    margin-top: 30px;
+    margin-left: 30px;
+    margin-right: 30px;
+}
+
+.marca-nombre {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.5rem;
+    color: var(--azul-pacifico);
+    text-align: center;
+}
+
+.marca {
+    text-decoration: none;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#menu {
+    margin-top: 25px;
+    margin-bottom: 40px;
+    display: grid;
+    gap: 2rem;   
+    padding: 0 12px;
+    justify-content: center;
+}
+
+.menu-item {
+    text-decoration: none;
+    font-family: 'Press Start 2P', cursive;
+    text-align: center;
+    color: var(--atardecer-volcanico);
+    background-color: var(--blanco-colonial);
+    padding-right: 1.2rem;
+    padding-left: 1.2rem;
+    padding-top: 0.7em;
+    padding-bottom: 0.7rem;
+    box-shadow:
+    0 -4px 0 0 #007a7a,   /* arriba */
+    0 4px 0 0 #007a7a,    /* abajo */
+    -4px 0 0 0 #007a7a,   /* izquierda */
+    4px 0 0 0 #007a7a,    /* derecha */
+    8px 8px 0 0 #003f3f;  /* sombra profunda */
+}
+
+
+.contenido-texto {
+    margin-top: 30px;
+    margin-bottom: 20px;
+    margin-left: 30px;
+    margin-right: 30px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1rem;
+    color: var(--atardecer-volcanico);
+    text-align: left;
+    grid-area: presentacion;
+    background-color: var(--blanco-colonial);
+    border: 1px solid var(--atardecer-volcanico);
+}
+
+.imagen-presentacion {
+    grid-area: imagen-presentacion;
+    border: 1px solid var(--atardecer-volcanico);
+}

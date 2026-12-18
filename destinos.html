@@ -7,33 +7,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TourMood</title>
+    <title>TourMood · Destinos</title>
     <link rel="stylesheet" href="css/estilos.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-    </style>
-    
 </head>
 <body>
-    <header class="caja-pixel">
-        <a href="/" class="marca">
-        <span class="marca-nombre">TourMood</span>
+    <header id="header" class="caja-pixel">
+        <a href="index.html" class="marca">
+            <span class="marca-nombre">TourMood</span>
         </a>
     </header>
     <section id="menu">
         <nav>
             <ul>
-                <a href="index.html" class="menu-item">Inicio</a>
-                <a href="destinos.html" class="menu-item">Destinos</a>
-                <a href="favoritos.html" class="menu-item">Favoritos</a>
-                <a href="planifica.html" class="menu-item">Planifica</a>
-                <a href="nosotros.html" class="menu-item">Nosotros</a>
+                <li><a href="index.html" class="menu-item">Inicio</a></li>
+                <li><a href="destinos.html" class="menu-item activo">Destinos</a></li>
+                <li><a href="favoritos.html" class="menu-item">Favoritos</a></li>
+                <li><a href="planifica.html" class="menu-item">Planifica</a></li>
+                <li><a href="nosotros.html" class="menu-item">Nosotros</a></li>
             </ul>
         </nav>
     </section>
-    <section id="contenido">
-        <h1>~ Destinos ~</h1>
-    </section>
 
+    <main class="pagina">
+        <h1>~ Catorce razones para salir ~</h1>
+        <section class="intro">
+            <p>El catálogo está ordenado por humor, no por orden alfabético. Costa del Bálsamo, cráteres del occidente, pueblos de la Ruta de las Flores y sitios donde la historia todavía se toca con la mano.</p>
+            <p class="etiquetas">
+                <a class="etiqueta etiqueta-fuego" href="#olas">Olas</a>
+                <a class="etiqueta etiqueta-verde" href="#altura">Altura</a>
+                <a class="etiqueta etiqueta-oro" href="#pueblo">Pueblo</a>
+                <a class="etiqueta" href="#memoria">Memoria</a>
+            </p>
+        </section>
+
+        <section id="olas" class="ancla zona">
+            <h2>Olas</h2>
+            <div class="rejilla">
+                <article class="tarjeta" id="tunco">
+                    <p class="etiquetas"><span class="etiqueta">La Libertad</span><span class="etiqueta etiqueta-fuego">Playa</span></p>
+                    <h3>El Tunco</h3>
+                    <p>Pueblo de tabla y atardecer. La ola es el reloj: amanecer en el pico, tarde en la hamaca, noche con los parlantes bajitos.</p>
+                    <a class="boton" href="lugar.html">Ver ficha</a>
+                </article>
+                <article class="tarjeta" id="zonte">
+                    <p class="etiquetas"><span class="etiqueta">La Libertad</span><span class="etiqueta etiqueta-fuego">Playa</span></p>
+                    <h3>El Zonte</h3>
+                    <p>Más quieto que su vecino. Pozas entre rocas, surf de marea baja y un malecón donde cabe todo el atardecer.</p>
+                </article>
+                <article class="tarjeta" id="cobanos">
+                    <p class="etiquetas"><span class="etiqueta">Sonsonate</span><span class="etiqueta etiqueta-fuego">Arrecife</span></p>
+                    <h3>Los Cóbanos</h3>
+                    <p>El único arrecife de coral del país. Se entra con snorkel, se sale con sal en el pelo y ganas de mariscada.</p>
+                </article>
+                <article class="tarjeta" id="flores">
+                    <p class="etiquetas"><span class="etiqueta">San Miguel</span><span class="etiqueta etiqueta-fuego">Playa</span></p>
+                    <h3>Las Flores</h3>
+                    <p>Una derecha larga frente a un pueblo pesquero. Quien no surfea igual se queda por las lanchas y el pescado del día.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="altura" class="ancla zona">
+            <h2>Altura</h2>
+            <div class="rejilla">
+                <article class="tarjeta" id="santa-ana">
+                    <p class="etiquetas"><span class="etiqueta">Santa Ana</span><span class="etiqueta etiqueta-verde">Volcán</span></p>
+                    <h3>Volcán de Santa Ana</h3>
+                    <p>Subida entre pino y lava vieja. Arriba espera una laguna verde que parece dibujada con acuarela.</p>
+                </article>
+                <article class="tarjeta" id="coatepeque">
+                    <p class="etiquetas"><span class="etiqueta">Santa Ana</span><span class="etiqueta etiqueta-verde">Lago</span></p>
+                    <h3>Lago de Coatepeque</h3>
+                    <p>Cráter lleno de agua azul. Kayak temprano, mirador al mediodía y un elote con limón que sabe mejor con vista.</p>
+                </article>
+                <article class="tarjeta" id="boqueron">
+                    <p class="etiquetas"><span class="etiqueta">San Salvador</span><span class="etiqueta etiqueta-verde">Mirador</span></p>
+                    <h3>El Boquerón</h3>
+                    <p>El cráter del volcán de San Salvador, a un rato de la ciudad. El sendero baja al jardín que creció dentro de la boca.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="pueblo" class="ancla zona">
+            <h2>Pueblo</h2>
+            <div class="rejilla">
+                <article class="tarjeta" id="suchitoto">
+                    <p class="etiquetas"><span class="etiqueta">Cuscatlán</span><span class="etiqueta etiqueta-oro">Colonial</span></p>
+                    <h3>Suchitoto</h3>
+                    <p>Empedrado, portales y el lago Suchitlán al fondo. Los sábados hay gallo de arte y café en taza pequeña.</p>
+                </article>
+                <article class="tarjeta" id="juayua">
+                    <p class="etiquetas"><span class="etiqueta">Sonsonate</span><span class="etiqueta etiqueta-oro">Sabor</span></p>
+                    <h3>Juayúa</h3>
+                    <p>La feria gastronómica del fin de semana es el plan. Después, los Chorros de la Calera enfrían lo que la brasa calentó.</p>
+                </article>
+                <article class="tarjeta" id="ataco">
+                    <p class="etiquetas"><span class="etiqueta">Ahuachapán</span><span class="etiqueta etiqueta-oro">Café</span></p>
+                    <h3>Concepción de Ataco</h3>
+                    <p>Paredes pintadas, cafés de altura y una neblina que llega antes que el abrigo. Ideal para perderse sin apuro.</p>
+                </article>
+                <article class="tarjeta" id="ruta">
+                    <p class="etiquetas"><span class="etiqueta">Occidente</span><span class="etiqueta etiqueta-oro">Ruta</span></p>
+                    <h3>Ruta de las Flores</h3>
+                    <p>Nahuizalco, Salcoatitán, Juayúa, Apaneca y Ataco en una sola carretera de curvas. Cada pueblo tiene un motivo para bajarse.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="memoria" class="ancla zona">
+            <h2>Memoria</h2>
+            <div class="rejilla">
+                <article class="tarjeta" id="ceren">
+                    <p class="etiquetas"><span class="etiqueta">La Libertad</span><span class="etiqueta">Historia</span></p>
+                    <h3>Joya de Cerén</h3>
+                    <p>Una aldea maya sepultada por el volcán Loma Caldera. La llaman la Pompeya de América porque la vida cotidiana se quedó en su sitio.</p>
+                </article>
+                <article class="tarjeta" id="tazumal">
+                    <p class="etiquetas"><span class="etiqueta">Santa Ana</span><span class="etiqueta">Historia</span></p>
+                    <h3>Tazumal</h3>
+                    <p>Pirámide en el corazón de Chalchuapa. Se visita en la mañana, cuando la piedra todavía no quema y el museo está fresco.</p>
+                </article>
+                <article class="tarjeta" id="perquin">
+                    <p class="etiquetas"><span class="etiqueta">Morazán</span><span class="etiqueta">Bosque</span></p>
+                    <h3>Perquín</h3>
+                    <p>Pino, río y la historia reciente del país contada sin apuro. De aquí sale la ruta hacia el bosque de la montaña.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        TourMood · 14 destinos, cuatro humores<br>
+        <a href="favoritos.html">Favoritos</a> · <a href="planifica.html">Armar un fin de semana</a>
+    </footer>
 </body>
 </html>

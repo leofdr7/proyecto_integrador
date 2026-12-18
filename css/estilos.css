@@ -1,72 +1,532 @@
-:root{
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Press+Start+2P&display=swap');
+
+:root {
     --azul-pacifico: #006D77;
     --turquesa-tropical: #00A896;
     --arena-dorada: #E9A23B;
     --atardecer-volcanico: #D96C3B;
     --verde-cafetal: #386641;
     --blanco-colonial: #F5F0E6;
+    --sombra-pixel:
+        0 -4px 0 0 #007a7a,
+        0 4px 0 0 #007a7a,
+        -4px 0 0 0 #007a7a,
+        4px 0 0 0 #007a7a,
+        8px 8px 0 0 #003f3f;
 }
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #d5ebe8;
+    background-image:
+        linear-gradient(rgba(0, 109, 119, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 109, 119, 0.08) 1px, transparent 1px);
+    background-size: 16px 16px;
+    color: var(--atardecer-volcanico);
+    font-family: 'Press Start 2P', cursive;
+}
+
+#inicio {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "header header"
+        "menu menu"
+        "titulo titulo"
+        "presentacion imagen-presentacion"
+        "animos animos"
+        "destacados destacados"
+        "como como"
+        "pie pie";
+    gap: 20px;
+    padding-bottom: 40px;
+}
+
 h1 {
     font-family: 'Press Start 2P', cursive;
-    font-size: 2rem;
+    font-size: 1.5rem;
     color: var(--azul-pacifico);
     text-align: center;
-    margin-top: 20px;
-    margin-bottom: 20px;
+    margin: 20px 30px;
+    line-height: 1.6;
 }
 
+h2, h3 {
+    font-family: 'Press Start 2P', cursive;
+    color: var(--azul-pacifico);
+    line-height: 1.7;
+}
 
-.caja-pixel {
+h2 {
+    font-size: 0.85rem;
+    margin: 0 0 1rem;
+}
+
+h3 {
+    font-size: 0.68rem;
+    margin: 0.4rem 0 0.8rem;
+}
+
+p, li, label, .prosa {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #3d3a34;
+}
+
+a.texto {
+    color: var(--azul-pacifico);
+    font-weight: 800;
+}
+
+.caja-pixel,
+.header {
     background: var(--blanco-colonial);
     padding: 1rem 2rem;
     margin: 8px;
     border: none;
-    box-shadow:
-    0 -4px 0 0 #007a7a,   /* arriba */
-    0 4px 0 0 #007a7a,    /* abajo */
-    -4px 0 0 0 #007a7a,   /* izquierda */
-    4px 0 0 0 #007a7a,    /* derecha */
-    8px 8px 0 0 #003f3f;  /* sombra profunda */
+    box-shadow: var(--sombra-pixel);
 }
 
+#header,
+.header {
+    grid-area: header;
+    margin-top: 30px;
+    margin-left: 30px;
+    margin-right: 30px;
+    background-color: var(--blanco-colonial);
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: var(--azul-pacifico);
+    box-shadow: var(--sombra-pixel);
+}
+
+.marca {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
 
 .marca-nombre {
     font-family: 'Press Start 2P', cursive;
     font-size: 1.5rem;
     color: var(--azul-pacifico);
     text-align: center;
-    margin-top: 20px;
-    margin-bottom: 20px;
-}
-
-.marca {
-    text-decoration: none;
-    align-items: center;
-    gap: 0.5rem;
 }
 
 #menu {
+    grid-area: menu;
     margin-top: 25px;
     margin-bottom: 40px;
-    display: grid;
-    gap: 2rem;   
     padding: 0 12px;
+}
+
+#menu ul {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .menu-item {
+    display: inline-block;
     text-decoration: none;
     font-family: 'Press Start 2P', cursive;
+    font-size: 0.7rem;
+    line-height: 1.4;
     text-align: center;
+    color: var(--atardecer-volcanico);
     background-color: var(--blanco-colonial);
-    padding-right: 1.2rem;
-    padding-left: 1.2rem;
-    padding-top: 0.7em;
-    padding-bottom: 0.7rem;
+    padding: 0.7rem 1.2rem;
+    box-shadow: var(--sombra-pixel);
+}
+
+.menu-item:hover {
+    color: var(--azul-pacifico);
+    transform: translate(4px, 4px);
     box-shadow:
-    0 -4px 0 0 #007a7a,   /* arriba */
-    0 4px 0 0 #007a7a,    /* abajo */
-    -4px 0 0 0 #007a7a,   /* izquierda */
-    4px 0 0 0 #007a7a,    /* derecha */
-    8px 8px 0 0 #003f3f;  /* sombra profunda */
+        0 -4px 0 0 #007a7a,
+        0 4px 0 0 #007a7a,
+        -4px 0 0 0 #007a7a,
+        4px 0 0 0 #007a7a,
+        4px 4px 0 0 #003f3f;
+}
+
+.menu-item.activo {
+    color: var(--blanco-colonial);
+    background-color: var(--atardecer-volcanico);
+}
+
+#titulo {
+    grid-area: titulo;
+}
+
+#contenido,
+.contenido-texto {
+    margin: 30px;
+    padding: 1.5rem;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1rem;
+    color: var(--atardecer-volcanico);
+    text-align: left;
+    background-color: var(--blanco-colonial);
+    box-shadow: var(--sombra-pixel);
+}
+
+.contenido-texto {
+    grid-area: presentacion;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.imagen-presentacion {
+    grid-area: imagen-presentacion;
+    margin: 0 30px 20px 0;
+    background-color: var(--blanco-colonial);
+    box-shadow: var(--sombra-pixel);
+    min-height: 180px;
+    overflow: hidden;
+}
+
+.imagen-presentacion img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+}
+
+#animos { grid-area: animos; }
+#destacados { grid-area: destacados; }
+#como { grid-area: como; }
+#pie { grid-area: pie; }
+
+.pagina,
+.zona,
+.pie {
+    margin: 0 30px 28px;
+}
+
+.pagina .zona {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.intro,
+.panel {
+    background: var(--blanco-colonial);
+    box-shadow: var(--sombra-pixel);
+    padding: 1.4rem 1.5rem;
+}
+
+.bajada {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--verde-cafetal);
+    margin: 0;
+}
+
+.rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.4rem;
+}
+
+.rejilla-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.tarjeta {
+    background: var(--blanco-colonial);
+    box-shadow: var(--sombra-pixel);
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.tarjeta p {
+    margin: 0.2rem 0 0.6rem;
+}
+
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+}
+
+a.etiqueta {
+    text-decoration: none;
+}
+
+.etiqueta {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.48rem;
+    line-height: 1.4;
+    color: var(--blanco-colonial);
+    background: var(--azul-pacifico);
+    padding: 0.35rem 0.45rem;
+}
+
+.etiqueta-oro { background: var(--arena-dorada); color: #3d3a34; }
+.etiqueta-verde { background: var(--verde-cafetal); }
+.etiqueta-fuego { background: var(--atardecer-volcanico); }
+
+button.boton {
+    border: none;
+    cursor: pointer;
+}
+
+.kicker {
+    margin: 0 0 1.2rem;
+}
+
+.boton {
+    display: inline-block;
+    margin-top: auto;
+    align-self: flex-start;
+    text-decoration: none;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.55rem;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--atardecer-volcanico);
+    background: var(--blanco-colonial);
+    padding: 0.65rem 0.8rem;
+    box-shadow: var(--sombra-pixel);
+}
+
+.boton:hover {
+    color: var(--azul-pacifico);
+    transform: translate(3px, 3px);
+    box-shadow:
+        0 -4px 0 0 #007a7a,
+        0 4px 0 0 #007a7a,
+        -4px 0 0 0 #007a7a,
+        4px 0 0 0 #007a7a,
+        4px 4px 0 0 #003f3f;
+}
+
+.pasos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pasos li {
+    background: var(--blanco-colonial);
+    box-shadow: var(--sombra-pixel);
+    padding: 1.1rem;
+}
+
+.pasos strong {
+    display: block;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.62rem;
+    color: var(--azul-pacifico);
+    margin-bottom: 0.7rem;
+}
+
+.poster {
+    min-height: 220px;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem;
+    position: relative;
+    background:
+        linear-gradient(#f2c14e 0 26%, transparent 26%),
+        linear-gradient(#8fd0cb 26% 58%, transparent 58%),
+        linear-gradient(#006D77 58% 100%);
+}
+
+.poster::before {
+    content: "";
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    top: 16px;
+    right: 22px;
+    background: var(--atardecer-volcanico);
+    box-shadow: 8px 8px 0 #003f3f;
+}
+
+.poster span {
+    position: relative;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.62rem;
+    line-height: 1.6;
+    color: var(--blanco-colonial);
+}
+
+.poster-pueblo {
+    background:
+        linear-gradient(#d7efe8 0 42%, transparent 42%),
+        linear-gradient(#386641 42% 70%, transparent 70%),
+        linear-gradient(#E9A23B 70% 100%);
+}
+
+.poster-volcan {
+    background:
+        linear-gradient(#9fd4cf 0 36%, transparent 36%),
+        linear-gradient(#386641 36% 68%, transparent 68%),
+        linear-gradient(#003f3f 68% 100%);
+}
+
+.poster-memoria {
+    background:
+        linear-gradient(#f5e6c8 0 30%, transparent 30%),
+        linear-gradient(#d96c3b 30% 62%, transparent 62%),
+        linear-gradient(#6b3a22 62% 100%);
+}
+
+.dos-columnas {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 1.4rem;
+    align-items: start;
+}
+
+.datos {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.datos li {
+    padding: 0.55rem 0;
+    border-bottom: 2px dashed rgba(0, 109, 119, 0.35);
+}
+
+.datos strong {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.5rem;
+    color: var(--azul-pacifico);
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+form.panel {
+    display: grid;
+    gap: 0.8rem;
+}
+
+input, select, textarea {
+    width: 100%;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    color: #3d3a34;
+    background: #fff;
+    border: 3px solid #007a7a;
+    padding: 0.65rem 0.7rem;
+}
+
+textarea { min-height: 90px; resize: vertical; }
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.galeria .poster { min-height: 140px; }
+
+.pie {
+    margin-top: 10px;
+    margin-bottom: 36px;
+    padding: 1rem 1.2rem;
+    background: var(--azul-pacifico);
+    box-shadow: var(--sombra-pixel);
+    color: var(--blanco-colonial);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.55rem;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.pie a {
+    color: var(--arena-dorada);
+    text-decoration: none;
+}
+
+.ancla {
+    scroll-margin-top: 16px;
+}
+
+@media (max-width: 800px) {
+    #inicio {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "menu"
+            "titulo"
+            "presentacion"
+            "imagen-presentacion"
+            "animos"
+            "destacados"
+            "como"
+            "pie";
+    }
+
+    .rejilla-3,
+    .pasos,
+    .dos-columnas,
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina,
+    .zona,
+    .pie {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .pagina .zona {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    h1,
+    .marca-nombre,
+    #header,
+    .header {
+        font-size: 1rem;
+    }
+
+    #header,
+    .header,
+    #contenido,
+    .contenido-texto {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .imagen-presentacion {
+        margin: 0 16px 24px;
+    }
+
+    #menu ul {
+        gap: 1rem;
+    }
+
+    .menu-item {
+        font-size: 0.6rem;
+    }
 }

@@ -7,13 +7,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TourMood</title>
+    <title>TourMood · El Tunco</title>
     <link rel="stylesheet" href="css/estilos.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-    </style>
 </head>
 <body>
-    <h1>TourMood</h1>
+    <header id="header" class="caja-pixel">
+        <a href="index.html" class="marca">
+            <span class="marca-nombre">TourMood</span>
+        </a>
+    </header>
+    <section id="menu">
+        <nav>
+            <ul>
+                <li><a href="index.html" class="menu-item">Inicio</a></li>
+                <li><a href="destinos.html" class="menu-item activo">Destinos</a></li>
+                <li><a href="favoritos.html" class="menu-item">Favoritos</a></li>
+                <li><a href="planifica.html" class="menu-item">Planifica</a></li>
+                <li><a href="nosotros.html" class="menu-item">Nosotros</a></li>
+            </ul>
+        </nav>
+    </section>
+
+    <main class="pagina">
+        <h1>~ El Tunco ~</h1>
+        <p class="etiquetas kicker">
+            <span class="etiqueta">La Libertad</span>
+            <span class="etiqueta etiqueta-fuego">Ola</span>
+            <span class="etiqueta etiqueta-oro">Fin de semana</span>
+        </p>
+
+        <section class="dos-columnas">
+            <article class="panel">
+                <h2>Cómo se siente</h2>
+                <p>El Tunco es un pueblo corto con el mar de un lado y la calle principal del otro. No hace falta agenda: la marea ordena el día. Por la mañana el pico se llena de tablas. Al mediodía el calor empuja a la sombra. Al atardecer todo el mundo termina mirando el mismo punto del horizonte.</p>
+                <p>Sirve para quien quiere playa con pueblo, no un resort cerrado. Se camina descalzo, se come frente al agua y, si el cuerpo pide más, la costa sigue: El Sunzal a un lado y El Zonte al otro.</p>
+                <p class="bajada">Humor del lugar: sal, música baja y ninguna prisa.</p>
+            </article>
+            <article class="panel">
+                <h2>Datos para llegar</h2>
+                <ul class="datos">
+                    <li><strong>Dónde</strong> Costa del Bálsamo, departamento de La Libertad. A unos 40 minutos de San Salvador.</li>
+                    <li><strong>Cómo</strong> Bus hacia el puerto de La Libertad y de ahí al pueblo, o un ride directo si salís con maleta.</li>
+                    <li><strong>Mejor hora</strong> Entre semana para dormir tranquilo. Sábado si querés pueblo lleno y clase de surf.</li>
+                    <li><strong>Llevar</strong> Bloqueador, efectivo y una muda que seque colgada. El mar se mete en todo.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="zona">
+            <h2>Tres postales del mismo día</h2>
+            <div class="galeria">
+                <div class="poster"><span>Amanecer<br>en el pico</span></div>
+                <div class="poster poster-pueblo"><span>Calle principal<br>a la sombra</span></div>
+                <div class="poster poster-memoria"><span>Atardecer<br>sin filtro</span></div>
+            </div>
+        </section>
+
+        <section class="zona dos-columnas">
+            <article class="panel">
+                <h2>Qué hacer sin llenar la hora</h2>
+                <ul>
+                    <li>Clase de surf al amanecer, aunque nunca te hayas subido a una tabla.</li>
+                    <li>Caminar por la orilla hasta mirar la bocana con calma.</li>
+                    <li>Ceviche o pupusas con los pies todavía llenos de arena.</li>
+                    <li>Quedarte un día más y bajar a Los Cóbanos si el arrecife te llama.</li>
+                </ul>
+            </article>
+            <article class="panel">
+                <h2>Alrededor</h2>
+                <p><strong>El Sunzal.</strong> Ola más larga y pueblo más callado. Se llega caminando por la costa.</p>
+                <p><strong>El Zonte.</strong> Pozas, atardecer ancho y menos ruido. Buen plan si El Tunco amanece demasiado lleno.</p>
+                <p><strong>Puerto de La Libertad.</strong> Malecón, mercado y el punto donde mucha gente hace transbordo.</p>
+                <a class="boton" href="planifica.html">Meterlo en el puente</a>
+            </article>
+        </section>
+    </main>
+
+    <footer class="pie">
+        TourMood · Ficha de El Tunco<br>
+        <a href="destinos.html">Volver al catálogo</a> · <a href="favoritos.html">Ver favoritos</a>
+    </footer>
 </body>
 </html>

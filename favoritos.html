@@ -7,32 +7,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TourMood</title>
+    <title>TourMood · Favoritos</title>
     <link rel="stylesheet" href="css/estilos.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-    </style>
 </head>
 <body>
-    <header class="caja-pixel">
-        <a href="/" class="marca">
-        <span class="marca-nombre">TourMood</span>
+    <header id="header" class="caja-pixel">
+        <a href="index.html" class="marca">
+            <span class="marca-nombre">TourMood</span>
         </a>
     </header>
     <section id="menu">
         <nav>
             <ul>
-                <a href="index.html" class="menu-item">Inicio</a>
-                <a href="destinos.html" class="menu-item">Destinos</a>
-                <a href="favoritos.html" class="menu-item">Favoritos</a>
-                <a href="planifica.html" class="menu-item">Planifica</a>
-                <a href="nosotros.html" class="menu-item">Nosotros</a>
+                <li><a href="index.html" class="menu-item">Inicio</a></li>
+                <li><a href="destinos.html" class="menu-item">Destinos</a></li>
+                <li><a href="favoritos.html" class="menu-item activo">Favoritos</a></li>
+                <li><a href="planifica.html" class="menu-item">Planifica</a></li>
+                <li><a href="nosotros.html" class="menu-item">Nosotros</a></li>
             </ul>
         </nav>
     </section>
-    <section id="contenido">
-        <h1> ~ Tus favoritos ~ </h1>
-    </section>
 
+    <main class="pagina">
+        <h1>~ Guardados para agosto ~</h1>
+        <section class="intro">
+            <p>Esta lista ya tiene dueño: alguien que quiere mar el sábado, café el domingo y un cráter si el cuerpo aguanta. Son tres lugares, un humor mezclado y cero prisa.</p>
+            <p class="bajada">Nombre de la ruta: Sal, laguna y mural.</p>
+        </section>
+
+        <section class="zona">
+            <div class="rejilla rejilla-3">
+                <article class="tarjeta">
+                    <p class="etiquetas"><span class="etiqueta etiqueta-fuego">Guardado</span><span class="etiqueta">Día 1</span></p>
+                    <h3>El Tunco</h3>
+                    <p>Por la clase de surf de las 7:00 y el ceviche de la tarde. Si la marea está brava, el plan baja a caminar hasta El Sunzal.</p>
+                    <a class="boton" href="lugar.html">Abrir ficha</a>
+                </article>
+                <article class="tarjeta">
+                    <p class="etiquetas"><span class="etiqueta etiqueta-verde">Guardado</span><span class="etiqueta">Día 2</span></p>
+                    <h3>Lago de Coatepeque</h3>
+                    <p>Para enfriar la sal. Kayak temprano y almuerzo mirando el cráter. Se llega desde El Tunco en poco más de dos horas.</p>
+                    <a class="boton" href="destinos.html#coatepeque">Ver en el catálogo</a>
+                </article>
+                <article class="tarjeta">
+                    <p class="etiquetas"><span class="etiqueta etiqueta-oro">Guardado</span><span class="etiqueta">Día 3</span></p>
+                    <h3>Ataco</h3>
+                    <p>Cierre con café de altura y paredes de colores. La neblina perdona si salís tarde de Coatepeque.</p>
+                    <a class="boton" href="destinos.html#ataco">Ver en el catálogo</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="zona dos-columnas">
+            <article class="panel">
+                <h2>Por qué están aquí</h2>
+                <ul>
+                    <li>Mezclan tres humores sin cruzar el país de punta a punta.</li>
+                    <li>Duermen cerca: costa del Bálsamo, luego occidente.</li>
+                    <li>El presupuesto cabe en un puente corto, sin vuelo de por medio.</li>
+                </ul>
+            </article>
+            <article class="panel">
+                <h2>Siguiente paso</h2>
+                <p>La ruta ya está escrita día por día, con dólares y horarios, en la página de planificación. Si querés cambiar un lugar, el catálogo sigue abierto.</p>
+                <a class="boton" href="planifica.html">Ver el puente armado</a>
+            </article>
+        </section>
+    </main>
+
+    <footer class="pie">
+        TourMood · Tres guardados, un fin de semana<br>
+        <a href="destinos.html">Sumar destinos</a> · <a href="planifica.html">Planifica</a>
+    </footer>
 </body>
 </html>

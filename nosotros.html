@@ -7,33 +7,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TourMood</title>
+    <title>TourMood · Nosotros</title>
     <link rel="stylesheet" href="css/estilos.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-    </style>
 </head>
 <body>
-    <header class="caja-pixel">
-        <a href="/" class="marca">
-        <span class="marca-nombre">TourMood</span>
+    <header id="header" class="caja-pixel">
+        <a href="index.html" class="marca">
+            <span class="marca-nombre">TourMood</span>
         </a>
     </header>
     <section id="menu">
         <nav>
             <ul>
-                <a href="index.html" class="menu-item">Inicio</a>
-                <a href="destinos.html" class="menu-item">Destinos</a>
-                <a href="favoritos.html" class="menu-item">Favoritos</a>
-                <a href="planifica.html" class="menu-item">Planifica</a>
-                <a href="nosotros.html" class="menu-item">Nosotros</a>
+                <li><a href="index.html" class="menu-item">Inicio</a></li>
+                <li><a href="destinos.html" class="menu-item">Destinos</a></li>
+                <li><a href="favoritos.html" class="menu-item">Favoritos</a></li>
+                <li><a href="planifica.html" class="menu-item">Planifica</a></li>
+                <li><a href="nosotros.html" class="menu-item activo">Nosotros</a></li>
             </ul>
         </nav>
     </section>
-    <section id="contenido">
-        <h1> ~ Nosotros ~ </h1>
-    </section>
-    
 
+    <main class="pagina">
+        <h1>~ Hecho en el Pulgarcito ~</h1>
+        <section class="dos-columnas">
+            <article class="panel">
+                <h2>De dónde sale el nombre</h2>
+                <p>Tour es el viaje. Mood es el humor con el que te subís al bus. TourMood junta las dos cosas: un portal para recorrer El Salvador empezando por las ganas, no por una lista interminable de lugares.</p>
+                <p>La idea nació de una queja sencilla. Los mapas dicen dónde queda todo y casi nunca dicen cómo se siente estar ahí un viernes a las cinco, con calor, con neblina o con el mar alto.</p>
+                <p class="bajada">Primero el ánimo. Después el destino.</p>
+            </article>
+            <article class="panel">
+                <h2>Para quién es</h2>
+                <ul>
+                    <li>Quien vive aquí y quiere un fin de semana que no sea el de siempre.</li>
+                    <li>Quien viene de fuera y busca más que una playa en una postal.</li>
+                    <li>Quien viaja con el teléfono en la mano y poco tiempo libre.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="zona">
+            <h2>Quién lo está armando</h2>
+            <div class="rejilla">
+                <article class="tarjeta">
+                    <p class="etiquetas"><span class="etiqueta etiqueta-oro">Equipo</span></p>
+                    <h3>Leonel Cornejo</h3>
+                    <p>Coordinador, desarrollador y diseñador de esta fase. Cuida que el pixel, el texto y la ruta cuenten la misma historia.</p>
+                </article>
+                <article class="tarjeta">
+                    <p class="etiquetas"><span class="etiqueta">Aula</span></p>
+                    <h3>Proyecto integrador</h3>
+                    <p>Desarrollo Web Full Stack Junior. La primera entrega es este portal: catálogo, ficha, favoritos y un viaje de ejemplo.</p>
+                </article>
+                <article class="tarjeta">
+                    <p class="etiquetas"><span class="etiqueta etiqueta-verde">País</span></p>
+                    <h3>El Salvador</h3>
+                    <p>Los lugares son reales: costas, volcanes, pueblos y sitios arqueológicos. Las rutas de ejemplo están pensadas para hacerse en bus y con calma.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="zona">
+            <article class="panel">
+                <h2>Lo que queremos que se lleve quien entre</h2>
+                <ol class="pasos">
+                    <li><strong>Ganas</strong> Un destino concreto para este mes, no una lista de cien.</li>
+                    <li><strong>Contexto</strong> Departamento, humor y una razón para ir, escritas en corto.</li>
+                    <li><strong>Un plan</strong> Días, comidas y un presupuesto que quepa en un puente.</li>
+                </ol>
+            </article>
+        </section>
+    </main>
+
+    <footer class="pie">
+        TourMood · Proyecto integrador · El Salvador<br>
+        <a href="index.html">Volver al inicio</a> · <a href="destinos.html">Ver destinos</a>
+    </footer>
 </body>
 </html>

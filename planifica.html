@@ -7,31 +7,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TourMood</title>
+    <title>TourMood · Planifica</title>
     <link rel="stylesheet" href="css/estilos.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-    </style>
 </head>
 <body>
-    <header class="caja-pixel">
-        <a href="/" class="marca">
-        <span class="marca-nombre">TourMood</span>
+    <header id="header" class="caja-pixel">
+        <a href="index.html" class="marca">
+            <span class="marca-nombre">TourMood</span>
         </a>
     </header>
     <section id="menu">
         <nav>
             <ul>
-                <a href="index.html" class="menu-item">Inicio</a>
-                <a href="destinos.html" class="menu-item">Destinos</a>   
-                <a href="favoritos.html" class="menu-item">Favoritos</a>
-                <a href="planifica.html" class="menu-item">Planifica</a>
-                <a href="nosotros.html" class="menu-item">Nosotros</a>
+                <li><a href="index.html" class="menu-item">Inicio</a></li>
+                <li><a href="destinos.html" class="menu-item">Destinos</a></li>
+                <li><a href="favoritos.html" class="menu-item">Favoritos</a></li>
+                <li><a href="planifica.html" class="menu-item activo">Planifica</a></li>
+                <li><a href="nosotros.html" class="menu-item">Nosotros</a></li>
             </ul>
         </nav>
     </section>
-    <section id="contenido">
-        <h1>Planificá!</h1>
-    </section>
+
+    <main class="pagina">
+        <h1>~ Un puente, tres humores ~</h1>
+        <section class="intro">
+            <p>Este es un viaje ya medido: sale el viernes en la noche de San Salvador y vuelve el lunes con sal en la mochila y café en el termo. Usa los favoritos guardados y deja aire por si la marea o la neblina cambian el plan.</p>
+        </section>
+
+        <section class="zona dos-columnas">
+            <form class="panel" action="#itinerario">
+                <h2>La ficha del viaje</h2>
+                <label for="nombre">Nombre de la ruta</label>
+                <input id="nombre" name="nombre" type="text" value="Sal, laguna y mural">
+
+                <label for="dias">Días</label>
+                <select id="dias" name="dias">
+                    <option>Escapada de 1 día</option>
+                    <option selected>Puente de 3 días</option>
+                    <option>Semana lenta de 5 días</option>
+                </select>
+
+                <label for="animo">Humor principal</label>
+                <select id="animo" name="animo">
+                    <option>Ola</option>
+                    <option>Altura</option>
+                    <option>Pueblo</option>
+                    <option selected>Mezcla: mar, lago y café</option>
+                </select>
+
+                <label for="presupuesto">Presupuesto por persona</label>
+                <input id="presupuesto" name="presupuesto" type="text" value="$190 USD, sin contar el sueldo que dejás en casa">
+
+                <label for="notas">Notas de viaje</label>
+                <textarea id="notas" name="notas">Llevar bloqueador, una mudada que seque rápido y efectivo para la feria. Si llueve en Ataco, el plan se queda en el café.</textarea>
+
+                <button class="boton" type="submit">Ver cómo queda</button>
+            </form>
+
+            <article class="panel">
+                <h2>Presupuesto redondo</h2>
+                <ul class="datos">
+                    <li><strong>Dormir</strong> $80 · hostel en El Tunco y posada sencilla en Ataco</li>
+                    <li><strong>Comer</strong> $55 · ceviche, desayunos y una comida de feria sin culpa</li>
+                    <li><strong>Moverse</strong> $35 · bus y un par de rides cortos entre lagos y pueblos</li>
+                    <li><strong>Hacer</strong> $20 · clase de surf compartida y entrada al mirador</li>
+                </ul>
+                <p>Total de referencia: <strong>$190</strong> por persona. El mar no cobra entrada.</p>
+            </article>
+        </section>
+
+        <section id="itinerario" class="zona ancla">
+            <h2>Día por día</h2>
+            <div class="rejilla rejilla-3">
+                <article class="tarjeta">
+                    <p class="etiquetas"><span class="etiqueta etiqueta-fuego">Viernes a sábado</span></p>
+                    <h3>El Tunco</h3>
+                    <p>Salida al cerrar la oficina. Cena frente al mar. El sábado, tabla a las 7:00, siesta y caminata hasta la bocana si las piernas piden más.</p>
+                    <a class="boton" href="lugar.html">Ficha de El Tunco</a>
+                </article>
+                <article class="tarjeta">
+                    <p class="etiquetas"><span class="etiqueta etiqueta-verde">Domingo</span></p>
+                    <h3>Coatepeque</h3>
+                    <p>Madrugar vale la pena: el lago está quieto y el azul se ve entero. Almuerzo con vista y bajada hacia el occidente antes de que anochezca.</p>
+                    <a class="boton" href="destinos.html#coatepeque">Ver destino</a>
+                </article>
+                <article class="tarjeta">
+                    <p class="etiquetas"><span class="etiqueta etiqueta-oro">Lunes</span></p>
+                    <h3>Ataco</h3>
+                    <p>Desayuno largo, un mural, una taza. Regreso a San Salvador por la tarde, con la ruta de las Flores todavía en el retrovisor.</p>
+                    <a class="boton" href="destinos.html#ataco">Ver destino</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="zona">
+            <article class="panel">
+                <h2>Antes de salir</h2>
+                <ul>
+                    <li>Revisar la marea de El Tunco: la clase rinde más con mar de fondo suave.</li>
+                    <li>Llevar capa ligera. Ataco amanece frío aunque en la costa hayas dormido con ventilador.</li>
+                    <li>Dejar el lunes sin reuniones. El regreso desde Ahuachapán no perdona el tráfico de la tarde.</li>
+                </ul>
+            </article>
+        </section>
+    </main>
+
+    <footer class="pie">
+        TourMood · El viaje ya tiene nombre<br>
+        <a href="favoritos.html">Tus favoritos</a> · <a href="destinos.html">Cambiar un destino</a>
+    </footer>
 </body>
 </html>
