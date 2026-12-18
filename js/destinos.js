@@ -25,8 +25,23 @@ const sitios = [
   ["tazumal", "Tazumal", "Santa Ana", "Historia", "Memoria", "Pirámide en el corazón de Chalchuapa. Se visita en la mañana, cuando la piedra todavía no quema y el museo está fresco.", 25],
   ["perquin", "Perquín", "Morazán", "Bosque", "Memoria", "Pino, río y la historia reciente del país contada sin apuro. De aquí sale la ruta hacia el bosque de la montaña.", 50]
 ];
+const datosPracticos = {
+  "el-tunco": { comoLlegar: "Desde San Salvador, tomá la carretera al Puerto de La Libertad y seguí por el bypass de Surf City hacia el km 43.", mejorEpoca: "Noviembre a abril suele ser más seco; el surf se disfruta todo el año, según oleaje.", duracion: "1–2 días" },
+  "el-zonte": { comoLlegar: "Tomá la carretera al Puerto de La Libertad y continuá por el bypass de Surf City y la carretera Litoral hacia el oeste.", mejorEpoca: "Noviembre a abril suele ser más seco; revisá el oleaje antes de surfear.", duracion: "1–2 días" },
+  "los-cobanos": { comoLlegar: "Conducí hacia Sonsonate y Acajutla; desde allí seguí los desvíos locales hacia Los Cóbanos.", mejorEpoca: "La temporada seca facilita el acceso; consultá operadores locales para snorkel y condiciones del mar.", duracion: "1 día" },
+  "las-flores": { comoLlegar: "Desde San Salvador, seguí la carretera Litoral hacia San Miguel y tomá el desvío local hacia El Cuco y Las Flores.", mejorEpoca: "Noviembre a abril suele ofrecer días más secos; el oleaje cambia durante el año.", duracion: "2 días" },
+  "volcan-santa-ana": { comoLlegar: "Viajá por la carretera Panamericana hacia Santa Ana y continuá hacia Cerro Verde; confirmá previamente el acceso y el acompañamiento requerido.", mejorEpoca: "La época seca suele dar mejores vistas; llevá abrigo y verificá condiciones antes del ascenso.", duracion: "1 día" },
+  "lago-coatepeque": { comoLlegar: "Desde San Salvador, tomá la carretera Panamericana hacia Santa Ana y seguí la señalización al lago Coatepeque.", mejorEpoca: "Diciembre a abril suele ser más seco; las mañanas acostumbran tener mejor visibilidad.", duracion: "1–2 días" },
+  "el-boqueron": { comoLlegar: "Subí desde San Salvador por Santa Tecla y seguí la carretera señalizada hacia el Parque Nacional El Boquerón.", mejorEpoca: "Se puede visitar todo el año; la mañana suele tener cielos más despejados.", duracion: "Medio día" },
+  "suchitoto": { comoLlegar: "Desde San Salvador, conducí hacia el norte por Aguilares y seguí la carretera señalizada a Suchitoto.", mejorEpoca: "Noviembre a abril suele ser más seco; los fines de semana hay más actividad en el pueblo.", duracion: "1–2 días" },
+  "juayua": { comoLlegar: "Tomá la carretera hacia Sonsonate y seguí la ruta señalizada hacia Juayúa y la Ruta de las Flores.", mejorEpoca: "La temporada seca facilita recorrer el pueblo y sus alrededores; la feria suele animarse los fines de semana.", duracion: "1–2 días" },
+  ataco: { comoLlegar: "Viajá hacia Sonsonate y continuá por la carretera de la Ruta de las Flores hasta Concepción de Ataco.", mejorEpoca: "Todo el año; entre noviembre y abril suele llover menos. Llevá una capa ligera por la neblina.", duracion: "1–2 días" },
+  "ruta-flores": { comoLlegar: "Desde San Salvador, dirigite a Sonsonate y recorré la carretera de montaña que conecta Nahuizalco, Juayúa, Apaneca y Ataco.", mejorEpoca: "Noviembre a abril suele facilitar el recorrido; reservá más tiempo si querés parar en cada pueblo.", duracion: "2–3 días" },
+  "joya-ceren": { comoLlegar: "Tomá la carretera hacia San Juan Opico y seguí las señales al Parque Arqueológico Joya de Cerén, en La Libertad.", mejorEpoca: "Todo el año; la mañana ayuda a recorrer el sitio con menos calor.", duracion: "Medio día" },
+  tazumal: { comoLlegar: "Viajá por la carretera Panamericana hacia Santa Ana y continuá hasta Chalchuapa, donde está el sitio arqueológico.", mejorEpoca: "Todo el año; visitá temprano para caminar con menos calor.", duracion: "Medio día" },
+  perquin: { comoLlegar: "Desde San Salvador, viajá hacia San Miguel y continuá al norte por San Francisco Gotera hasta Perquín.", mejorEpoca: "Noviembre a abril suele ser más seco; llevá abrigo para las noches frescas.", duracion: "2–3 días" }
+};
 window.destinos = sitios.map(([id, nombre, departamento, tipo, humor, descripcion, costo]) => ({
-  id, nombre, departamento, tipo, humor, descripcion, costo,
+  id, nombre, departamento, tipo, humor, descripcion, costo, ...datosPracticos[id],
   imagen: ilustracion(humor)
 }));
-];

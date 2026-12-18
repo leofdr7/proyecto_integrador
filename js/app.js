@@ -12,7 +12,8 @@
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
   const money = (value) => new Intl.NumberFormat("es-SV", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
   const toneClass = (humor) => ({ Ola: "etiqueta-fuego", Altura: "etiqueta-verde", Pueblo: "etiqueta-oro", Memoria: "" }[humor] || "");
-  const card = (place) => `<article class="tarjeta destino-card" data-reveal>
+  const legacyAnchors = { "lago-coatepeque": "coatepeque", "volcan-santa-ana": "santa-ana", "el-boqueron": "boqueron", "ruta-flores": "ruta", "joya-ceren": "ceren" };
+  const card = (place) => `<article id="${legacyAnchors[place.id] || place.id}" class="tarjeta destino-card" data-reveal>
     <img class="destino-imagen" src="${place.imagen}" alt="Ilustración de ${escapeHtml(place.nombre)}">
     <p class="etiquetas"><span class="etiqueta">${escapeHtml(place.departamento)}</span><span class="etiqueta ${toneClass(place.humor)}">${escapeHtml(place.tipo)}</span></p>
     <h3>${escapeHtml(place.nombre)}</h3><p>${escapeHtml(place.descripcion)}</p>
@@ -40,17 +41,24 @@
     const root = document.querySelector("#catalogo-destinos"); if (!root) return;
     const filters = document.querySelector("#filtros-humor");
     const search = document.querySelector("#buscar-destino");
-    const requestedMood = new URLSearchParams(location.search).get("humor");
+    const hashMood = { olas: "Ola", altura: "Altura", pueblo: "Pueblo", memoria: "Memoria" }[location.hash.slice(1).toLocaleLowerCase("es")];
+    const requestedMood = new URLSearchParams(location.search).get("humor") || hashMood;
     let selected = ["Ola", "Altura", "Pueblo", "Memoria"].includes(requestedMood) ? requestedMood : "Todos";
-    filters.innerHTML = ["Todos", "Ola", "Altura", "Pueblo", "Memoria"].map((mood) => `<button type="button" class="filtro-btn ${mood === selected ? "activo" : ""}" data-mood="${mood}" aria-pressed="${mood === selected}">${mood}</button>`).join("");
+    let selectedType = "Todos";
+    const types = [...new Set(window.destinos.map((place) => place.tipo))].sort((a, b) => a.localeCompare(b, "es"));
+    filters.innerHTML = ["Todos", "Ola", "Altura", "Pueblo", "Memoria"].map((mood) => `<button type="button" class="filtro-btn ${mood === selected ? "activo" : ""}" data-mood="${mood}" aria-pressed="${mood === selected}">${mood}</button>`).join("") +
+      `<label class="filtro-tipo">Tipo <select aria-label="Filtrar por tipo" id="filtrar-tipo"><option value="Todos">Todos</option>${types.map((type) => `<option value="${escapeHtml(type)}">${escapeHtml(type)}</option>`).join("")}</select></label>`;
     const render = () => {
       const query = search.value.trim().toLocaleLowerCase("es");
-      const matches = window.destinos.filter((place) => (selected === "Todos" || place.humor === selected) && `${place.nombre} ${place.departamento}`.toLocaleLowerCase("es").includes(query));
+      const matches = window.destinos.filter((place) => (selected === "Todos" || place.humor === selected) && (selectedType === "Todos" || place.tipo === selectedType) && `${place.nombre} ${place.departamento}`.toLocaleLowerCase("es").includes(query));
       root.innerHTML = matches.length ? matches.map(card).join("") : `<p class="vacio">No encontramos destinos con esa búsqueda.</p>`;
       observeCards();
     };
-    filters.addEventListener("click", (event) => { const button = event.target.closest("[data-mood]"); if (!button) return; selected = button.dataset.mood; filters.querySelectorAll("button").forEach((b) => { b.classList.toggle("activo", b === button); b.setAttribute("aria-pressed", String(b === button)); }); render(); });
+    filters.addEventListener("click", (event) => { const button = event.target.closest("[data-mood]"); if (!button) return; selected = button.dataset.mood; filters.querySelectorAll("[data-mood]").forEach((b) => { b.classList.toggle("activo", b === button); b.setAttribute("aria-pressed", String(b === button)); }); render(); });
+    filters.querySelector("#filtrar-tipo").addEventListener("change", (event) => { selectedType = event.target.value; render(); });
     search.addEventListener("input", render); render();
+    if (location.hash && !hashMood) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+    else if (hashMood) requestAnimationFrame(() => filters.scrollIntoView({ block: "center" }));
   };
   const renderFavorites = () => {
     const root = document.querySelector("#lista-favoritos"); if (!root) return;
@@ -67,7 +75,7 @@
     document.title = `TourMood · ${place.nombre}`;
     root.innerHTML = `<h1>~ ${escapeHtml(place.nombre)} ~</h1><p class="etiquetas kicker"><span class="etiqueta">${escapeHtml(place.departamento)}</span><span class="etiqueta ${toneClass(place.humor)}">${escapeHtml(place.humor)}</span><span class="etiqueta">${escapeHtml(place.tipo)}</span></p>
       <section class="dos-columnas"><article class="panel"><h2>Cómo se siente</h2><p>${escapeHtml(place.descripcion)}</p><p class="bajada">Un día desde ${money(place.costo)} por persona, como referencia.</p><button class="favorito-btn ${favorites.includes(place.id) ? "guardado" : ""}" type="button" data-favorite="${place.id}" aria-pressed="${favorites.includes(place.id)}">${favorites.includes(place.id) ? "♥ Guardado" : "♡ Guardar en favoritos"}</button></article>
-      <article class="panel"><h2>Datos para el viaje</h2><ul class="datos"><li><strong>Dónde</strong>${escapeHtml(place.departamento)}, El Salvador.</li><li><strong>Tipo</strong>${escapeHtml(place.tipo)} · ánimo ${escapeHtml(place.humor)}.</li><li><strong>Presupuesto</strong>Estimado de ${money(place.costo)} por persona al día.</li><li><strong>Plan</strong>Sumalo a favoritos para incluirlo en tu planificador.</li></ul></article></section>
+      <article class="panel"><h2>Datos para el viaje</h2><ul class="datos"><li><strong>Dónde</strong>${escapeHtml(place.departamento)}, El Salvador.</li><li><strong>Cómo llegar desde San Salvador</strong>${escapeHtml(place.comoLlegar)}</li><li><strong>Mejor época</strong>${escapeHtml(place.mejorEpoca)}</li><li><strong>Duración recomendada</strong>${escapeHtml(place.duracion)}</li><li><strong>Presupuesto</strong>${money(place.costo)} por persona al día, como referencia para el planificador.</li><li><strong>Plan</strong>Sumalo a favoritos para incluirlo en tu planificador.</li></ul></article></section>
       <section class="zona"><img class="destino-imagen detalle-imagen" src="${place.imagen}" alt="Ilustración de ${escapeHtml(place.nombre)}"></section>`;
   };
   const renderPlanner = () => {
